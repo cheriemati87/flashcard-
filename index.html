@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Flashcard Seconda Guerra Mondiale</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background:#eef4ff;
+text-align:center;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+max-width:750px;
+margin:auto;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+img{
+max-width:100%;
+height:300px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+button{
+margin:8px;
+padding:10px 15px;
+font-size:16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.voice{background:#ff9800;color:white;}
+.show{background:#2196F3;color:white;}
+.help{background:#9c27b0;color:white;}
+.next{background:#4CAF50;color:white;}
+
+#answer{
+margin-top:15px;
+font-weight:bold;
+color:green;
+}
+
+#explanation{
+margin-top:15px;
+background:#fff3cd;
+padding:15px;
+border-radius:10px;
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌍 Flashcard Multimediali - Seconda Guerra Mondiale</h1>
+
+<div class="card">
+
+<img id="image">
+
+<h2 id="question"></h2>
+<div id="options"></div>
+
+<button class="voice" onclick="speak()">🔊 Ascolta</button>
+<button class="show" onclick="showAnswer()">✅ Mostra risposta</button>
+<button class="help" onclick="toggleExplanation()">💡 Spiegazione facile</button>
+<button class="next" onclick="nextCard()">➡ Prossima</button>
+
+<div id="answer"></div>
+<div id="explanation"></div>
+
+</div>
+
+<script>
+
+const cards = [
+{
+q:"In che anno iniziò la Seconda Guerra Mondiale?",
+o:["1937","1938","1939","1940"],
+a:"1939",
+img:"https://upload.wikimedia.org/wikipedia/commons/1/1c/German_troops_in_Poland_1939.jpg",
+e:"Una guerra mondiale coinvolge molti paesi del mondo. Questa domanda chiede di riconoscere l'anno di inizio del conflitto."
+},
+{
+q:"Quale evento segnò l’inizio ufficiale del conflitto?",
+o:["Attacco a Pearl Harbor","Invasione della Polonia","Invasione della Francia","Bombardamento di Londra"],
+a:"Invasione della Polonia",
+img:"https://upload.wikimedia.org/wikipedia/commons/7/7c/Polish_army_1939.jpg",
+e:"Un conflitto è una guerra tra paesi. Un evento ufficiale è un fatto storico che fa iniziare una guerra."
+},
+{
+q:"Chi era il leader della Germania nazista?",
+o:["Benito Mussolini","Adolf Hitler","Joseph Stalin","Winston Churchill"],
+a:"Adolf Hitler",
+img:"https://upload.wikimedia.org/wikipedia/commons/1/19/Bundesarchiv_Bild_183-H1216-0500-002%2C_Adolf_Hitler.jpg",
+e:"Un leader è la persona che guida uno Stato. Una dittatura è un governo dove una sola persona ha il potere."
+},
+{
+q:"In che anno gli Stati Uniti entrarono in guerra?",
+o:["1939","1940","1941","1942"],
+a:"1941",
+img:"https://upload.wikimedia.org/wikipedia/commons/a/a4/USS_Arizona_burning_after_attack_on_Pearl_Harbor.jpg",
+e:"Entrare in guerra significa iniziare a partecipare militarmente a un conflitto già iniziato."
+},
+{
+q:"Quale fu la battaglia che segnò una svolta sul fronte orientale?",
+o:["El Alamein","Midway","Stalingrado","Ardenne"],
+a:"Stalingrado",
+img:"https://upload.wikimedia.org/wikipedia/commons/5/5b/Stalingrad_after_bombing.jpg",
+e:"Una battaglia è uno scontro tra eserciti. Il fronte orientale indica la zona di guerra nell'est dell'Europa."
+},
+{
+q:"In che anno avvenne lo sbarco in Normandia?",
+o:["1942","1943","1944","1945"],
+a:"1944",
+img:"https://upload.wikimedia.org/wikipedia/commons/a/a5/Into_the_Jaws_of_Death_23-0455M_edit.jpg",
+e:"Uno sbarco militare avviene quando soldati arrivano via mare per entrare in un territorio."
+},
+{
+q:"Quale città fu colpita dalla prima bomba atomica?",
+o:["Tokyo","Hiroshima","Nagasaki","Osaka"],
+a:"Hiroshima",
+img:"https://upload.wikimedia.org/wikipedia/commons/5/54/Atomic_bombing_of_Japan.jpg",
+e:"Una bomba atomica usa energia nucleare ed è molto più potente delle bombe tradizionali."
+},
+{
+q:"In che anno terminò la guerra in Europa?",
+o:["1943","1944","1945","1946"],
+a:"1945",
+img:"https://upload.wikimedia.org/wikipedia/commons/9/9d/Berlin_ruins_1945.jpg",
+e:"La resa avviene quando un esercito smette di combattere."
+},
+{
+q:"Quale organizzazione nacque dopo la guerra?",
+o:["NATO","ONU","UE","Società delle Nazioni"],
+a:"ONU",
+img:"https://upload.wikimedia.org/wikipedia/commons/8/8e/United_Nations_General_Assembly_Hall.jpg",
+e:"Un'organizzazione internazionale è un gruppo di paesi che collaborano per mantenere la pace."
+}
+];
+
+let index=0;
+
+function loadCard(){
+document.getElementById("question").innerText=cards[index].q;
+document.getElementById("image").src=cards[index].img;
+
+let optHTML="";
+cards[index].o.forEach(o=>{
+optHTML+=`<p>• ${o}</p>`;
+});
+
+document.getElementById("options").innerHTML=optHTML;
+document.getElementById("answer").innerHTML="";
+document.getElementById("explanation").style.display="none";
+document.getElementById("explanation").innerHTML=cards[index].e;
+}
+
+function showAnswer(){
+document.getElementById("answer").innerHTML=
+"Risposta corretta: "+cards[index].a;
+}
+
+function toggleExplanation(){
+let exp=document.getElementById("explanation");
+exp.style.display = exp.style.display==="none" ? "block":"none";
+}
+
+function nextCard(){
+index=(index+1)%cards.length;
+loadCard();
+}
+
+function speak(){
+let text = cards[index].q+". ";
+cards[index].o.forEach(o=>text+=o+". ");
+
+let speech = new SpeechSynthesisUtterance(text);
+speech.lang="it-IT";
+speech.rate=0.9;
+speechSynthesis.speak(speech);
+}
+
+loadCard();
+
+</script>
+
+</body>
+</html>
